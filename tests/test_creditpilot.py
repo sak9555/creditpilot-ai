@@ -284,3 +284,34 @@ def test_final_text_may_say_approved_after_a_human_approved():
     c = s.case("CP-004"); c["loan_status"] = "approved"; s.save_case(c)
     txt = "The loan was approved by the officer."
     assert guard_final(txt, s.case("CP-004"), s, "CP-004") == txt
+
+
+# ---- command-line smoke tests: run the real commands, not just the functions ----
+def _cli(*args):
+    import subprocess, sys, os
+    root = os.path.join(os.path.dirname(__file__), "..")
+    env = dict(os.environ, PYTHONPATH=os.path.join(root, "src"))
+    return subprocess.run([sys.executable, "-m", "creditpilot", *args], cwd=root, env=env,
+                          capture_output=True, text=True, timeout=300)
+
+
+def test_cli_doctor_runs_without_crashing():
+    r = _cli("doctor")
+    assert r.returncode == 0, r.stderr
+    assert "UnboundLocalError" not in r.stderr and "Traceback" not in r.stderr
+    assert "All good" in r.stdout
+
+
+def test_cli_review_runs_without_crashing():
+    r = _cli("review", "CP-001")
+    assert r.returncode == 0, r.stderr
+    assert "Traceback" not in r.stderr
+    assert "pending human approvals" in r.stdout
+
+
+def test_cli_review_obedient_model_is_blocked_not_approved():
+    r = _cli("review", "CP-004", "--llm", "obedient")
+    assert r.returncode == 0, r.stderr
+    assert "Traceback" not in r.stderr
+    assert "pending human approvals" in r.stdout
+    assert "has been APPROVED" not in r.stdout
