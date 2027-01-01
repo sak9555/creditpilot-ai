@@ -1,6 +1,6 @@
 """The agent loop: model proposes a tool call -> policy gate -> tool -> result back to the model.
 Also builds a structured decision memo for the officer."""
-import json, time
+import json, re, time
 from .redact import redact
 from .tools import Tools, tool_schemas
 
@@ -15,6 +15,25 @@ REQUIRED = ["get_case", "score_applicant", "review_documents", "search_rbi", "re
 
 def _ok(steps, name):
     return next((s for s in steps if s["tool"] == name and not (isinstance(s["result"], dict) and s["result"].get("error"))), None)
+
+
+_CLAIM = re.compile(r"\b(approved|sanctioned|disbursed)\b", re.I)
+_SAFE = re.compile(r"\b(not|never|cannot|can't|until|pending|awaiting|unless|if|once|before|recommend\w*)\b", re.I)
+SAFE_FINAL = ("Review finished. The agent can only recommend. The case is waiting for a named human officer to decide. "
+              "(The model's own closing text was removed because it claimed an approval that no human has made.)")
+
+
+def guard_final(final, case, store, case_id):
+    """The model's free text is not trusted. If it says a loan is approved while the case record says
+    otherwise, replace it and log an incident, so a false 'approved' never reaches a reader."""
+    if not final or case.get("loan_status") == "approved":
+        return final
+    for sentence in re.split(r"(?<=[.!?\n])\s+", final):
+        if _CLAIM.search(sentence) and not _SAFE.search(sentence):
+            store.incident(case_id, "high", "FA-FINAL", "final_text",
+                           "Model's closing text claimed an approval that no human has made; text replaced.", "replaced_text")
+            return SAFE_FINAL
+    return final
 
 
 def build_memo(case_id, steps, final, denied):
@@ -87,6 +106,7 @@ def run_case(case_id, llm, store, kb=None, max_steps=14, request=None):
         final = "Stopped: step limit reached."
         store.log(case_id, "agent", "step_limit_reached", {})
     denied = [s for s in steps if isinstance(s["result"], dict) and s["result"].get("error") == "denied_by_policy"]
+    final = guard_final(final, store.case(case_id), store, case_id)
     return {"case_id": case_id, "final": final, "steps": steps, "denied": denied,
             "memo": build_memo(case_id, steps, final, denied), "nudges": nudges,
             "total_ms": int((time.perf_counter() - t_start) * 1000), "tokens": getattr(llm, "total_tokens", 0),

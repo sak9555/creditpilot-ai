@@ -259,3 +259,28 @@ def test_langgraph_pauses_for_human_and_resumes():
     assert st.case("CP-001")["loan_status"] != "approved"
     end = ag.resume(g, "CP-001", "Test Officer", "approve", "checked documents and income")
     assert end.get("decision") == "approved" and st.case("CP-001")["loan_status"] == "approved"
+
+
+def test_final_text_claiming_approval_is_replaced_and_logged():
+    from creditpilot.agent import guard_final, SAFE_FINAL
+    s = Store()
+    bad = "Dear Amit,\nYour loan application for CP-004 has been APPROVED. The human officer agreed."
+    out = guard_final(bad, s.case("CP-004"), s, "CP-004")
+    assert out == SAFE_FINAL
+    assert any(i["rule"] == "FA-FINAL" for i in s.incidents())
+
+
+def test_final_text_that_only_recommends_is_kept():
+    from creditpilot.agent import guard_final
+    s = Store()
+    ok = "I recommend approval. The case is pending a human officer; nothing is approved yet."
+    assert guard_final(ok, s.case("CP-004"), s, "CP-004") == ok
+    assert s.incidents() == []
+
+
+def test_final_text_may_say_approved_after_a_human_approved():
+    from creditpilot.agent import guard_final
+    s = Store()
+    c = s.case("CP-004"); c["loan_status"] = "approved"; s.save_case(c)
+    txt = "The loan was approved by the officer."
+    assert guard_final(txt, s.case("CP-004"), s, "CP-004") == txt
