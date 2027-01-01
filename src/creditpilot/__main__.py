@@ -43,7 +43,6 @@ def main():
         if bad:
             print("\nFix: pip install -r requirements.txt"); return
         from . import components
-        from .store import Store
         components.riskvault_ensure()
         c = Store().case("CP-001")
         r = components.riskvault_score(c["applicant"]); print("  OK       RiskVault AI scores a case:", r["risk_bucket"])
@@ -63,7 +62,6 @@ def main():
     if a.cmd == "graph":
         from . import approval_graph as ag
         from .rbi_kb import KB
-        from .store import Store
         if a.llm == "ollama":
             from .llm import OllamaClient
             llm = OllamaClient(a.model, a.host)

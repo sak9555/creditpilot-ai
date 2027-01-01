@@ -7,7 +7,7 @@ class OllamaClient:
     hosted = False
     needs_nudge = True  # small local models sometimes stop early
 
-    def __init__(self, model="qwen2.5:3b", host="http://localhost:11434", timeout=240):
+    def __init__(self, model="qwen2.5:3b", host="http://localhost:11434", timeout=900):
         self.model, self.host, self.timeout, self.total_tokens = model, host.rstrip("/"), timeout, 0
 
     def chat(self, messages, tools):
