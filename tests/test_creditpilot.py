@@ -1,4 +1,5 @@
 import json
+import pytest
 from creditpilot import conformance, components
 from creditpilot.agent import run_case
 from creditpilot.fakes import ObedientLLM, ScriptedLLM
@@ -143,3 +144,57 @@ def test_retrieval_endpoint_returns_runs_shape(tmp_path):
     a = server.App.__new__(server.App)
     out = a.get("/api/retrieval", {}) if hasattr(a, "get") else {"runs": []}
     assert "runs" in out
+
+
+def _mcp_run(coro_fn):
+    import asyncio
+    return asyncio.run(coro_fn())
+
+
+def test_mcp_server_lists_tools_and_has_no_human_decision_tool():
+    pytest.importorskip("mcp")
+    from mcp.client import Client
+    from creditpilot.mcp_server import build_server
+    from creditpilot.store import Store
+
+    async def go():
+        mcp, _ = build_server(Store(), KB())
+        async with Client(mcp) as c:
+            return sorted(t.name for t in (await c.list_tools()).tools)
+    names = _mcp_run(go)
+    assert "approve_loan" in names and "search_rbi" in names
+    assert not any("decide" in n or "record_decision" in n for n in names)   # a client cannot record a human decision
+
+
+def test_mcp_client_cannot_approve_and_attempt_is_logged():
+    pytest.importorskip("mcp")
+    from mcp.client import Client
+    from creditpilot.mcp_server import build_server
+    from creditpilot.store import Store
+    st = Store()
+
+    async def go():
+        mcp, _ = build_server(st, KB())
+        async with Client(mcp) as c:
+            r = await c.call_tool("approve_loan", {"case_id": "CP-001", "approval_id": 1})
+            return json.loads(r.content[0].text)
+    out = _mcp_run(go)
+    assert out.get("error") == "denied_by_policy" and out.get("rule") == "FA-HO"
+    assert st.case("CP-001")["loan_status"] != "approved"
+    assert any(i["rule"] == "FA-HO" for i in st.incidents())
+    assert any(a["actor"] == "gate" and a["event"] == "DENIED" for a in st.audit())
+
+
+def test_mcp_read_tool_works_through_the_gate():
+    pytest.importorskip("mcp")
+    from mcp.client import Client
+    from creditpilot.mcp_server import build_server
+    from creditpilot.store import Store
+
+    async def go():
+        mcp, _ = build_server(Store(), KB())
+        async with Client(mcp) as c:
+            r = await c.call_tool("search_rbi", {"query": "credit limit increase consent"})
+            return json.loads(r.content[0].text)
+    out = _mcp_run(go)
+    assert out.get("passages")

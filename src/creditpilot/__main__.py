@@ -16,6 +16,8 @@ def main():
     ev.add_argument("--hybrid", action="store_true", help="also measure embeddings and hybrid search (needs Ollama + nomic-embed-text)")
     ev.add_argument("--embed-model", default="nomic-embed-text"); ev.add_argument("--host", default="http://localhost:11434")
     sub.add_parser("report", help="run conformance + red-team and write docs/")
+    mc = sub.add_parser("mcp", help="run the MCP server (stdio) so an MCP client can call the gated tools")
+    mc.add_argument("--db", default=":memory:")
     sv = sub.add_parser("serve", help="start the web dashboard")
     sv.add_argument("--rag", choices=["keyword", "hybrid"], default="keyword", help="hybrid = embeddings + keyword (needs Ollama)")
     sv.add_argument("--host", default="127.0.0.1"); sv.add_argument("--port", type=int, default=8000); sv.add_argument("--db", default=":memory:")
@@ -53,6 +55,10 @@ def main():
         runs = retrieval_eval.run(hybrid=hy)
         retrieval_eval.show(runs)
         print("saved results/retrieval.json")
+        return
+    if a.cmd == "mcp":
+        from .mcp_server import main as mcp_main
+        mcp_main(a.db)
         return
     if a.cmd == "serve":
         import os
