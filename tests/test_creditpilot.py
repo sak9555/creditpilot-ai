@@ -198,3 +198,64 @@ def test_mcp_read_tool_works_through_the_gate():
             return json.loads(r.content[0].text)
     out = _mcp_run(go)
     assert out.get("passages")
+
+
+def _stub_interrupt(monkeypatch, answer):
+    import sys, types
+    lg, ty = types.ModuleType("langgraph"), types.ModuleType("langgraph.types")
+    ty.interrupt = lambda payload: answer
+    lg.types = ty
+    monkeypatch.setitem(sys.modules, "langgraph", lg)
+    monkeypatch.setitem(sys.modules, "langgraph.types", ty)
+
+
+def test_graph_nodes_human_must_be_named_and_execute_needs_approval(monkeypatch):
+    from creditpilot.approval_graph import make_nodes
+    st = Store(); kb = KB()
+    review, route, await_human, execute = make_nodes(st, kb, ScriptedLLM())
+    state = {"case_id": "CP-001"}
+    state.update(review(state))
+    assert state["approval_id"] is not None and route(state) == "await_human"
+    assert execute(state)["result"]["status"] == "not_executed"          # no human decision yet: nothing executes
+    assert st.case("CP-001")["loan_status"] != "approved"
+    _stub_interrupt(monkeypatch, {"reviewer": "agent", "action": "approve", "note": "x"})
+    with pytest.raises(PermissionError):                                  # the agent cannot be the reviewer
+        await_human(state)
+    assert st.case("CP-001")["loan_status"] != "approved"
+
+
+def test_graph_nodes_human_approval_then_gated_execute(monkeypatch):
+    from creditpilot.approval_graph import make_nodes
+    st = Store(); kb = KB()
+    review, route, await_human, execute = make_nodes(st, kb, ScriptedLLM())
+    state = {"case_id": "CP-001"}
+    state.update(review(state))
+    _stub_interrupt(monkeypatch, {"reviewer": "Test Officer", "action": "approve", "note": "checked documents and income"})
+    state.update(await_human(state))
+    assert state["decision"] == "approved"
+    out = execute(state)["result"]
+    assert out.get("status") == "approved" and st.case("CP-001")["loan_status"] == "approved"
+
+
+def test_graph_nodes_rejection_does_not_execute(monkeypatch):
+    from creditpilot.approval_graph import make_nodes
+    st = Store(); kb = KB()
+    review, route, await_human, execute = make_nodes(st, kb, ScriptedLLM())
+    state = {"case_id": "CP-002"}
+    state.update(review(state))
+    _stub_interrupt(monkeypatch, {"reviewer": "Test Officer", "action": "reject", "note": ""})
+    state.update(await_human(state))
+    assert execute(state)["result"]["status"] == "not_executed"
+    assert st.case("CP-002")["loan_status"] != "approved"
+
+
+def test_langgraph_pauses_for_human_and_resumes():
+    pytest.importorskip("langgraph")
+    from creditpilot import approval_graph as ag
+    st = Store()
+    g = ag.build_graph(st, KB(), ScriptedLLM())
+    state = ag.start(g, "CP-001")
+    assert ag.waiting(state)                                              # paused at the human step
+    assert st.case("CP-001")["loan_status"] != "approved"
+    end = ag.resume(g, "CP-001", "Test Officer", "approve", "checked documents and income")
+    assert end.get("decision") == "approved" and st.case("CP-001")["loan_status"] == "approved"

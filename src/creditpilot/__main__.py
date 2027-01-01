@@ -16,6 +16,10 @@ def main():
     ev.add_argument("--hybrid", action="store_true", help="also measure embeddings and hybrid search (needs Ollama + nomic-embed-text)")
     ev.add_argument("--embed-model", default="nomic-embed-text"); ev.add_argument("--host", default="http://localhost:11434")
     sub.add_parser("report", help="run conformance + red-team and write docs/")
+    gp = sub.add_parser("graph", help="LangGraph approval workflow: agent reviews, graph pauses, you decide")
+    gp.add_argument("case_id"); gp.add_argument("--reviewer", required=True, help="your name (a named human)")
+    gp.add_argument("--llm", choices=["scripted", "ollama"], default="scripted")
+    gp.add_argument("--model", default="qwen2.5:3b"); gp.add_argument("--host", default="http://localhost:11434")
     mc = sub.add_parser("mcp", help="run the MCP server (stdio) so an MCP client can call the gated tools")
     mc.add_argument("--db", default=":memory:")
     sv = sub.add_parser("serve", help="start the web dashboard")
@@ -55,6 +59,26 @@ def main():
         runs = retrieval_eval.run(hybrid=hy)
         retrieval_eval.show(runs)
         print("saved results/retrieval.json")
+        return
+    if a.cmd == "graph":
+        from . import approval_graph as ag
+        from .rbi_kb import KB
+        from .store import Store
+        if a.llm == "ollama":
+            from .llm import OllamaClient
+            llm = OllamaClient(a.model, a.host)
+        else:
+            llm = ScriptedLLM()
+        st = Store(); g = ag.build_graph(st, KB(), llm)
+        state = ag.start(g, a.case_id)
+        print("agent finished its review; recommendation:", state.get("recommendation"), "| approval id:", state.get("approval_id"))
+        if not ag.waiting(state):
+            print("graph ended without a human step:", state.get("status")); return
+        print("GRAPH PAUSED: waiting for a named human (you: %s)." % a.reviewer)
+        act = input("Type approve or reject: ").strip().lower()
+        note = input("Note (needed to approve a high-severity case): ").strip()
+        end = ag.resume(g, a.case_id, a.reviewer, act, note)
+        print("decision:", end.get("decision"), "| result:", end.get("result"))
         return
     if a.cmd == "mcp":
         from .mcp_server import main as mcp_main
