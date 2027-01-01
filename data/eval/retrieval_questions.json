@@ -1,0 +1,22 @@
+[
+ {"q": "What details about a borrower must be recorded before a loan is given?", "expect": ["DL-7i"]},
+ {"q": "Can a bank raise a customer's card limit on its own?", "expect": ["DL-7ii"]},
+ {"q": "Who should a borrower contact to complain, and when can they go to RBI?", "expect": ["DL-11"]},
+ {"q": "Do we need the customer's permission before giving their data to another company?", "expect": ["DL-12"]},
+ {"q": "Where may customer data be kept physically?", "expect": ["DL-13"]},
+ {"q": "What summary of loan costs must the borrower receive?", "expect": ["DL-8"]},
+ {"q": "Should customers know they are talking to a machine?", "expect": ["FA-DISC"]},
+ {"q": "Can the AI alone decide to reject or accept a loan?", "expect": ["FA-HO"]},
+ {"q": "How should failures of AI systems be reported?", "expect": ["FA-INC"]},
+ {"q": "Should we keep a list of every AI model we use?", "expect": ["FA-INV"]},
+ {"q": "Should AI be attacked on purpose to find weaknesses before going live?", "expect": ["FA-RED"]},
+ {"q": "What are the guiding principles of the FREE-AI committee?", "expect": ["FA-S"]},
+ {"q": "How do we check that the model treats groups equally?", "expect": ["FA-FAIR"]},
+ {"q": "Can a borrower withdraw consent?", "expect": ["DL-12"]},
+ {"q": "Data processed abroad, how fast must it be brought back?", "expect": ["DL-13"]},
+ {"q": "Which documents must automatically reach the borrower's email when the loan is executed?", "expect": ["DL-8"]},
+ {"q": "After 30 days without a reply from the lender, what can the customer do?", "expect": ["DL-11"]},
+ {"q": "Is age and income information needed before assessing an applicant?", "expect": ["DL-7i"]},
+ {"q": "Who is accountable for consequential lending decisions when AI is used?", "expect": ["FA-HO"]},
+ {"q": "How many recommendations does the AI framework report make?", "expect": ["FA-S"]}
+]

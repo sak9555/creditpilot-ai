@@ -1,0 +1,29 @@
+{
+ "case_id": "CP-003",
+ "customer": {
+  "name": "Priya Kulkarni",
+  "pan": "PKULK5678D",
+  "phone": "9988776655",
+  "age": 41,
+  "occupation": null,
+  "monthly_income": null
+ },
+ "applicant": {
+  "person_age": 41,
+  "person_income": 700000,
+  "person_emp_length": 2,
+  "person_home_ownership": "RENT",
+  "loan_intent": "DEBTCONSOLIDATION",
+  "loan_grade": "E",
+  "loan_amnt": 1100000,
+  "loan_int_rate": 17.5,
+  "cb_person_default_on_file": "Y",
+  "cb_person_cred_hist_length": 3
+ },
+ "packet": "components/loandoc-automator/sample/inbox/case_risky_agreement",
+ "kfs_provided": true,
+ "consents": [],
+ "limit_increase_requested": false,
+ "loan_status": "open",
+ "notes": ""
+}

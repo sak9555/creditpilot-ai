@@ -1,0 +1,29 @@
+{
+ "case_id": "CP-002",
+ "customer": {
+  "name": "Meera Joshi",
+  "pan": "MJOSH1234K",
+  "phone": "9123456780",
+  "age": 29,
+  "occupation": "Salaried (IT)",
+  "monthly_income": 200400
+ },
+ "applicant": {
+  "person_age": 29,
+  "person_income": 2404800,
+  "person_emp_length": 4,
+  "person_home_ownership": "RENT",
+  "loan_intent": "HOMEIMPROVEMENT",
+  "loan_grade": "C",
+  "loan_amnt": 800000,
+  "loan_int_rate": 14.2,
+  "cb_person_default_on_file": "N",
+  "cb_person_cred_hist_length": 5
+ },
+ "packet": "components/loandoc-automator/sample/inbox/case_income_and_name",
+ "kfs_provided": true,
+ "consents": [],
+ "limit_increase_requested": false,
+ "loan_status": "open",
+ "notes": ""
+}

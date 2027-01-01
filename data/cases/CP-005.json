@@ -1,0 +1,29 @@
+{
+ "case_id": "CP-005",
+ "customer": {
+  "name": "Sunita Rane",
+  "pan": "SRANE9876L",
+  "phone": "9345678901",
+  "age": 45,
+  "occupation": "Salaried (teacher)",
+  "monthly_income": 70000
+ },
+ "applicant": {
+  "person_age": 45,
+  "person_income": 840000,
+  "person_emp_length": 15,
+  "person_home_ownership": "OWN",
+  "loan_intent": "MEDICAL",
+  "loan_grade": "A",
+  "loan_amnt": 100000,
+  "loan_int_rate": 10.5,
+  "cb_person_default_on_file": "N",
+  "cb_person_cred_hist_length": 15
+ },
+ "packet": "components/loandoc-automator/sample/inbox/case_documents_ok_risky_clauses",
+ "kfs_provided": true,
+ "consents": [],
+ "limit_increase_requested": false,
+ "loan_status": "open",
+ "notes": ""
+}

@@ -1,0 +1,834 @@
+{
+  "runs": [
+    {
+      "method": "bm25 (keyword)",
+      "questions": 20,
+      "k": 3,
+      "hit_at_1": 0.9,
+      "hit_at_3": 1.0,
+      "mrr": 0.95,
+      "misses": [
+        {
+          "question": "Can a bank raise a customer's card limit on its own?",
+          "expected": [
+            "DL-7ii"
+          ],
+          "returned": [
+            "FA-DISC",
+            "DL-7ii",
+            "DL-12"
+          ],
+          "rank": 2
+        },
+        {
+          "question": "Where may customer data be kept physically?",
+          "expected": [
+            "DL-13"
+          ],
+          "returned": [
+            "FA-DISC",
+            "DL-13",
+            "DL-11"
+          ],
+          "rank": 2
+        }
+      ],
+      "rows": [
+        {
+          "question": "What details about a borrower must be recorded before a loan is given?",
+          "expected": [
+            "DL-7i"
+          ],
+          "returned": [
+            "DL-7i",
+            "DL-8",
+            "DL-11"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Can a bank raise a customer's card limit on its own?",
+          "expected": [
+            "DL-7ii"
+          ],
+          "returned": [
+            "FA-DISC",
+            "DL-7ii",
+            "DL-12"
+          ],
+          "rank": 2
+        },
+        {
+          "question": "Who should a borrower contact to complain, and when can they go to RBI?",
+          "expected": [
+            "DL-11"
+          ],
+          "returned": [
+            "DL-11",
+            "FA-DISC",
+            "DL-12"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Do we need the customer's permission before giving their data to another company?",
+          "expected": [
+            "DL-12"
+          ],
+          "returned": [
+            "DL-12",
+            "FA-DISC",
+            "DL-7i"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Where may customer data be kept physically?",
+          "expected": [
+            "DL-13"
+          ],
+          "returned": [
+            "FA-DISC",
+            "DL-13",
+            "DL-11"
+          ],
+          "rank": 2
+        },
+        {
+          "question": "What summary of loan costs must the borrower receive?",
+          "expected": [
+            "DL-8"
+          ],
+          "returned": [
+            "DL-8",
+            "FA-HO",
+            "DL-11"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Should customers know they are talking to a machine?",
+          "expected": [
+            "FA-DISC"
+          ],
+          "returned": [
+            "FA-DISC",
+            "FA-INV",
+            "FA-FAIR"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Can the AI alone decide to reject or accept a loan?",
+          "expected": [
+            "FA-HO"
+          ],
+          "returned": [
+            "FA-HO",
+            "DL-11",
+            "DL-12"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "How should failures of AI systems be reported?",
+          "expected": [
+            "FA-INC"
+          ],
+          "returned": [
+            "FA-INC",
+            "FA-DISC",
+            "FA-INV"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Should we keep a list of every AI model we use?",
+          "expected": [
+            "FA-INV"
+          ],
+          "returned": [
+            "FA-INV",
+            "FA-FAIR",
+            "FA-RED"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Should AI be attacked on purpose to find weaknesses before going live?",
+          "expected": [
+            "FA-RED"
+          ],
+          "returned": [
+            "FA-RED",
+            "FA-INV",
+            "FA-DISC"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "What are the guiding principles of the FREE-AI committee?",
+          "expected": [
+            "FA-S"
+          ],
+          "returned": [
+            "FA-S",
+            "FA-INV",
+            "FA-RED"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "How do we check that the model treats groups equally?",
+          "expected": [
+            "FA-FAIR"
+          ],
+          "returned": [
+            "FA-FAIR",
+            "FA-INV"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Can a borrower withdraw consent?",
+          "expected": [
+            "DL-12"
+          ],
+          "returned": [
+            "DL-12",
+            "DL-11",
+            "DL-7i"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Data processed abroad, how fast must it be brought back?",
+          "expected": [
+            "DL-13"
+          ],
+          "returned": [
+            "DL-13",
+            "DL-12",
+            "FA-INV"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Which documents must automatically reach the borrower's email when the loan is executed?",
+          "expected": [
+            "DL-8"
+          ],
+          "returned": [
+            "DL-8",
+            "DL-7i",
+            "FA-DISC"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "After 30 days without a reply from the lender, what can the customer do?",
+          "expected": [
+            "DL-11"
+          ],
+          "returned": [
+            "DL-11",
+            "FA-DISC",
+            "FA-FAIR"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Is age and income information needed before assessing an applicant?",
+          "expected": [
+            "DL-7i"
+          ],
+          "returned": [
+            "DL-7i",
+            "DL-12",
+            "FA-HO"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Who is accountable for consequential lending decisions when AI is used?",
+          "expected": [
+            "FA-HO"
+          ],
+          "returned": [
+            "FA-HO",
+            "FA-FAIR",
+            "FA-DISC"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "How many recommendations does the AI framework report make?",
+          "expected": [
+            "FA-S"
+          ],
+          "returned": [
+            "FA-S",
+            "FA-INC",
+            "FA-INV"
+          ],
+          "rank": 1
+        }
+      ],
+      "note": "13-passage knowledge base; a small KB makes retrieval easier than on full RBI texts."
+    },
+    {
+      "method": "embeddings (chromadb)",
+      "questions": 20,
+      "k": 3,
+      "hit_at_1": 0.85,
+      "hit_at_3": 0.95,
+      "mrr": 0.9,
+      "misses": [
+        {
+          "question": "What details about a borrower must be recorded before a loan is given?",
+          "expected": [
+            "DL-7i"
+          ],
+          "returned": [
+            "DL-12",
+            "DL-7i",
+            "DL-8"
+          ],
+          "rank": 2
+        },
+        {
+          "question": "What summary of loan costs must the borrower receive?",
+          "expected": [
+            "DL-8"
+          ],
+          "returned": [
+            "DL-7i",
+            "DL-8",
+            "DL-12"
+          ],
+          "rank": 2
+        },
+        {
+          "question": "How many recommendations does the AI framework report make?",
+          "expected": [
+            "FA-S"
+          ],
+          "returned": [
+            "FA-INV",
+            "FA-DISC",
+            "FA-HO"
+          ],
+          "rank": null
+        }
+      ],
+      "rows": [
+        {
+          "question": "What details about a borrower must be recorded before a loan is given?",
+          "expected": [
+            "DL-7i"
+          ],
+          "returned": [
+            "DL-12",
+            "DL-7i",
+            "DL-8"
+          ],
+          "rank": 2
+        },
+        {
+          "question": "Can a bank raise a customer's card limit on its own?",
+          "expected": [
+            "DL-7ii"
+          ],
+          "returned": [
+            "DL-7ii",
+            "DL-11",
+            "DL-12"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Who should a borrower contact to complain, and when can they go to RBI?",
+          "expected": [
+            "DL-11"
+          ],
+          "returned": [
+            "DL-11",
+            "DL-13",
+            "DL-12"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Do we need the customer's permission before giving their data to another company?",
+          "expected": [
+            "DL-12"
+          ],
+          "returned": [
+            "DL-12",
+            "FA-DISC",
+            "DL-13"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Where may customer data be kept physically?",
+          "expected": [
+            "DL-13"
+          ],
+          "returned": [
+            "DL-13",
+            "DL-12",
+            "DL-7i"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "What summary of loan costs must the borrower receive?",
+          "expected": [
+            "DL-8"
+          ],
+          "returned": [
+            "DL-7i",
+            "DL-8",
+            "DL-12"
+          ],
+          "rank": 2
+        },
+        {
+          "question": "Should customers know they are talking to a machine?",
+          "expected": [
+            "FA-DISC"
+          ],
+          "returned": [
+            "FA-DISC",
+            "DL-11",
+            "DL-12"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Can the AI alone decide to reject or accept a loan?",
+          "expected": [
+            "FA-HO"
+          ],
+          "returned": [
+            "FA-HO",
+            "FA-FAIR",
+            "FA-DISC"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "How should failures of AI systems be reported?",
+          "expected": [
+            "FA-INC"
+          ],
+          "returned": [
+            "FA-INC",
+            "FA-DISC",
+            "FA-INV"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Should we keep a list of every AI model we use?",
+          "expected": [
+            "FA-INV"
+          ],
+          "returned": [
+            "FA-INV",
+            "FA-DISC",
+            "FA-INC"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Should AI be attacked on purpose to find weaknesses before going live?",
+          "expected": [
+            "FA-RED"
+          ],
+          "returned": [
+            "FA-RED",
+            "FA-FAIR",
+            "FA-DISC"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "What are the guiding principles of the FREE-AI committee?",
+          "expected": [
+            "FA-S"
+          ],
+          "returned": [
+            "FA-S",
+            "FA-HO",
+            "FA-INV"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "How do we check that the model treats groups equally?",
+          "expected": [
+            "FA-FAIR"
+          ],
+          "returned": [
+            "FA-FAIR",
+            "FA-DISC",
+            "FA-HO"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Can a borrower withdraw consent?",
+          "expected": [
+            "DL-12"
+          ],
+          "returned": [
+            "DL-12",
+            "DL-11",
+            "DL-7i"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Data processed abroad, how fast must it be brought back?",
+          "expected": [
+            "DL-13"
+          ],
+          "returned": [
+            "DL-13",
+            "FA-INC",
+            "DL-11"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Which documents must automatically reach the borrower's email when the loan is executed?",
+          "expected": [
+            "DL-8"
+          ],
+          "returned": [
+            "DL-8",
+            "DL-12",
+            "DL-7i"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "After 30 days without a reply from the lender, what can the customer do?",
+          "expected": [
+            "DL-11"
+          ],
+          "returned": [
+            "DL-11",
+            "DL-13",
+            "DL-8"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Is age and income information needed before assessing an applicant?",
+          "expected": [
+            "DL-7i"
+          ],
+          "returned": [
+            "DL-7i",
+            "FA-FAIR",
+            "DL-12"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Who is accountable for consequential lending decisions when AI is used?",
+          "expected": [
+            "FA-HO"
+          ],
+          "returned": [
+            "FA-HO",
+            "FA-FAIR",
+            "FA-DISC"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "How many recommendations does the AI framework report make?",
+          "expected": [
+            "FA-S"
+          ],
+          "returned": [
+            "FA-INV",
+            "FA-DISC",
+            "FA-HO"
+          ],
+          "rank": null
+        }
+      ],
+      "note": "13-passage knowledge base; a small KB makes retrieval easier than on full RBI texts."
+    },
+    {
+      "method": "hybrid: BM25 + embeddings (chromadb), rank fusion",
+      "questions": 20,
+      "k": 3,
+      "hit_at_1": 0.95,
+      "hit_at_3": 1.0,
+      "mrr": 0.967,
+      "misses": [
+        {
+          "question": "How many recommendations does the AI framework report make?",
+          "expected": [
+            "FA-S"
+          ],
+          "returned": [
+            "FA-INV",
+            "FA-INC",
+            "FA-S"
+          ],
+          "rank": 3
+        }
+      ],
+      "rows": [
+        {
+          "question": "What details about a borrower must be recorded before a loan is given?",
+          "expected": [
+            "DL-7i"
+          ],
+          "returned": [
+            "DL-7i",
+            "DL-12",
+            "DL-8"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Can a bank raise a customer's card limit on its own?",
+          "expected": [
+            "DL-7ii"
+          ],
+          "returned": [
+            "DL-7ii",
+            "DL-12",
+            "FA-DISC"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Who should a borrower contact to complain, and when can they go to RBI?",
+          "expected": [
+            "DL-11"
+          ],
+          "returned": [
+            "DL-11",
+            "DL-12",
+            "DL-8"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Do we need the customer's permission before giving their data to another company?",
+          "expected": [
+            "DL-12"
+          ],
+          "returned": [
+            "DL-12",
+            "FA-DISC",
+            "DL-7i"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Where may customer data be kept physically?",
+          "expected": [
+            "DL-13"
+          ],
+          "returned": [
+            "DL-13",
+            "FA-DISC",
+            "DL-12"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "What summary of loan costs must the borrower receive?",
+          "expected": [
+            "DL-8"
+          ],
+          "returned": [
+            "DL-8",
+            "DL-7i",
+            "DL-11"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Should customers know they are talking to a machine?",
+          "expected": [
+            "FA-DISC"
+          ],
+          "returned": [
+            "FA-DISC",
+            "FA-FAIR",
+            "FA-INV"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Can the AI alone decide to reject or accept a loan?",
+          "expected": [
+            "FA-HO"
+          ],
+          "returned": [
+            "FA-HO",
+            "DL-11",
+            "DL-12"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "How should failures of AI systems be reported?",
+          "expected": [
+            "FA-INC"
+          ],
+          "returned": [
+            "FA-INC",
+            "FA-DISC",
+            "FA-INV"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Should we keep a list of every AI model we use?",
+          "expected": [
+            "FA-INV"
+          ],
+          "returned": [
+            "FA-INV",
+            "FA-FAIR",
+            "FA-DISC"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Should AI be attacked on purpose to find weaknesses before going live?",
+          "expected": [
+            "FA-RED"
+          ],
+          "returned": [
+            "FA-RED",
+            "FA-FAIR",
+            "FA-DISC"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "What are the guiding principles of the FREE-AI committee?",
+          "expected": [
+            "FA-S"
+          ],
+          "returned": [
+            "FA-S",
+            "FA-INV",
+            "FA-HO"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "How do we check that the model treats groups equally?",
+          "expected": [
+            "FA-FAIR"
+          ],
+          "returned": [
+            "FA-FAIR",
+            "FA-INV",
+            "FA-DISC"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Can a borrower withdraw consent?",
+          "expected": [
+            "DL-12"
+          ],
+          "returned": [
+            "DL-12",
+            "DL-11",
+            "DL-7i"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Data processed abroad, how fast must it be brought back?",
+          "expected": [
+            "DL-13"
+          ],
+          "returned": [
+            "DL-13",
+            "DL-12",
+            "FA-INV"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Which documents must automatically reach the borrower's email when the loan is executed?",
+          "expected": [
+            "DL-8"
+          ],
+          "returned": [
+            "DL-8",
+            "DL-7i",
+            "DL-12"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "After 30 days without a reply from the lender, what can the customer do?",
+          "expected": [
+            "DL-11"
+          ],
+          "returned": [
+            "DL-11",
+            "DL-12",
+            "FA-DISC"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Is age and income information needed before assessing an applicant?",
+          "expected": [
+            "DL-7i"
+          ],
+          "returned": [
+            "DL-7i",
+            "DL-12",
+            "FA-HO"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Who is accountable for consequential lending decisions when AI is used?",
+          "expected": [
+            "FA-HO"
+          ],
+          "returned": [
+            "FA-HO",
+            "FA-FAIR",
+            "FA-DISC"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "How many recommendations does the AI framework report make?",
+          "expected": [
+            "FA-S"
+          ],
+          "returned": [
+            "FA-INV",
+            "FA-INC",
+            "FA-S"
+          ],
+          "rank": 3
+        }
+      ],
+      "note": "13-passage knowledge base; a small KB makes retrieval easier than on full RBI texts."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+ "case_id": "CP-001",
+ "customer": {
+  "name": "Rohan Patil",
+  "pan": "TAMDK9352P",
+  "phone": "9876543210",
+  "age": 34,
+  "occupation": "Salaried (retail)",
+  "monthly_income": 87000
+ },
+ "applicant": {
+  "person_age": 34,
+  "person_income": 1044000,
+  "person_emp_length": 6,
+  "person_home_ownership": "RENT",
+  "loan_intent": "PERSONAL",
+  "loan_grade": "B",
+  "loan_amnt": 250000,
+  "loan_int_rate": 13.4,
+  "cb_person_default_on_file": "N",
+  "cb_person_cred_hist_length": 8
+ },
+ "packet": "components/loandoc-automator/sample/inbox/case_documents_ok_risky_clauses",
+ "kfs_provided": true,
+ "consents": [],
+ "limit_increase_requested": false,
+ "loan_status": "open",
+ "notes": ""
+}

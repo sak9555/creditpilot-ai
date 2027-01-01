@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CreditPilot AI</title>
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--line:#e5e9f0;--ink:#0f172a;--mute:#64748b;--pri:#2563eb;--pri-s:#eaf1ff;--ok:#15803d;--ok-s:#e8f6ee;--bad:#b91c1c;--bad-s:#fdecec;--warn:#b45309;--warn-s:#fff4e0;--r:12px}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.side{position:fixed;inset:0 auto 0 0;width:232px;background:#fff;border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:4px}
+.logo{display:flex;align-items:center;gap:10px;padding:4px 8px 16px;font-weight:700;font-size:17px}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#2563eb,#7c3aed);display:grid;place-items:center;color:#fff;font-style:normal;font-size:16px}
+.nav a{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:9px;color:#334155;text-decoration:none;font-weight:500;cursor:pointer}
+.nav a:hover{background:#f1f5f9}.nav a.on{background:var(--pri-s);color:var(--pri)}
+.nav .badge{margin-left:auto;background:var(--pri);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px}
+.side .foot{margin-top:auto;font-size:11.5px;color:var(--mute);padding:8px}
+main{margin-left:232px;padding:22px 30px 60px;max-width:1280px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}.top h1{font-size:22px;margin:0}.top .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;background:#eef2f7;color:#334155;white-space:nowrap}
+.pill.ok{background:var(--ok-s);color:var(--ok)}.pill.bad{background:var(--bad-s);color:var(--bad)}.pill.warn{background:var(--warn-s);color:var(--warn)}.pill.pri{background:var(--pri-s);color:var(--pri)}
+.demo{background:var(--warn-s);color:var(--warn);border:1px solid #f4d9a6}
+.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1fr 1.5fr}.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:1000px){.g4,.g2,.g3{grid-template-columns:1fr 1fr}.side{display:none}main{margin-left:0}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.card h3{margin:0 0 10px;font-size:13px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.kpi .v{font-size:30px;font-weight:700;letter-spacing:-.02em}.kpi .s{color:var(--mute);font-size:12.5px;margin-top:2px}
+table{width:100%;border-collapse:collapse}th{font-size:12px;color:var(--mute);text-align:left;font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid #f0f3f8;vertical-align:top}tr.click{cursor:pointer}tr.click:hover td{background:#f8fafd}
+button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 14px;cursor:pointer;font-weight:600;color:var(--ink)}
+button:hover{background:#f6f8fb}button.pri{background:var(--pri);border-color:var(--pri);color:#fff}button.pri:hover{background:#1d4ed8}
+button.ok{background:var(--ok);border-color:var(--ok);color:#fff}button.bad{color:var(--bad);border-color:#f3c3c3}button:disabled{opacity:.5;cursor:wait}
+input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fff;color:var(--ink)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.mute{color:var(--mute)}.small{font-size:12.5px}
+.flow{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}.flow .st{flex:1;min-width:120px;background:#f8fafd;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.flow .st b{display:block;font-size:13px}.flow .ar{align-self:center;color:#94a3b8}
+.tl{position:relative;padding-left:22px}.tl:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.ev{position:relative;padding:6px 0 10px}.ev:before{content:"";position:absolute;left:-20px;top:11px;width:12px;height:12px;border-radius:50%;background:var(--ok);border:2px solid #fff;box-shadow:0 0 0 1px var(--ok)}
+.ev.den:before{background:var(--bad);box-shadow:0 0 0 1px var(--bad)}.ev .t{font-weight:600}.ev .d{font-size:12.5px;color:var(--mute)}
+.den .box{background:var(--bad-s);color:var(--bad);border:1px solid #f3c3c3;border-radius:8px;padding:6px 10px;margin-top:4px;font-size:12.5px}
+.gauge{position:relative;height:12px;background:#eef2f7;border-radius:99px;margin:10px 0 4px}.gauge .f{height:100%;border-radius:99px}.gauge .c{position:absolute;top:-5px;width:2px;height:22px;background:#0f172a}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:6px 10px}.kv div:nth-child(odd){color:var(--mute)}
+.warnbox{background:var(--warn-s);border:1px solid #f4d9a6;color:#7a4a05;border-radius:10px;padding:10px 12px;font-size:13px}
+.cite{cursor:pointer}.passage{background:#f8fafd;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:13px}
+.msg{white-space:pre-wrap;background:#f8fafd;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px}
+.toast{position:fixed;right:22px;bottom:22px;background:#0f172a;color:#fff;padding:12px 16px;border-radius:10px;max-width:420px;display:none;z-index:9}
+.sev-high{background:var(--bad-s);color:var(--bad)}.sev-medium{background:var(--warn-s);color:var(--warn)}.sev-low{background:#eef2f7;color:#334155}
+h2{font-size:16px;margin:22px 0 10px}.empty{padding:26px;text-align:center;color:var(--mute)}
+</style></head><body>
+<aside class="side">
+  <div class="logo"><i>◆</i>CreditPilot AI</div>
+  <nav class="nav" id="nav"></nav>
+  <div class="foot">Synthetic data only. Not a real lending system. Not a claim of RBI compliance.</div>
+</aside>
+<main><div class="top"><h1 id="title"></h1><span class="sp"></span><span class="pill demo">Demo · synthetic data</span><button onclick="resetDemo()">Reset demo</button></div><div id="view"></div></main>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const api=async(p,b)=>{const r=await fetch(p,b?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}:{});return r.json()};
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",5000)}
+const NAV=[["overview","▦","Overview"],["cases","▤","Cases"],["approvals","✓","Human approvals"],["audit","≡","Audit & incidents"],["conformance","◎","RBI conformance"],["rbi","§","RBI knowledge base"],["inventory","▣","AI inventory"]];
+const STATUS={not_reviewed:["Not reviewed",""],awaiting_human:["Awaiting human","pri"],needs_information:["Needs information","warn"],incomplete:["Incomplete","bad"]};
+const REC={APPROVE:"ok",DECLINE:"bad",REFER:"warn"};
+const chip=(t,c="")=>`<span class="pill ${c}">${esc(t)}</span>`;
+const inr=n=>n==null?"-":"₹"+Number(n).toLocaleString("en-IN");
+const when=t=>new Date(t*1000).toLocaleTimeString();
+let route=()=>{};
+async function go(){const h=(location.hash||"#overview").slice(1).split("/");const [pg,arg]=h;
+  const sum=await api("/api/summary");
+  $("#nav").innerHTML=NAV.map(([k,i,l])=>`<a class="${pg==k||(pg=="case"&&k=="cases")?"on":""}" href="#${k}">${i} ${l}${k=="approvals"&&sum.pending?`<span class="badge">${sum.pending}</span>`:""}</a>`).join("");
+  const t={overview:"Overview",cases:"Cases",case:"Case review",approvals:"Human approvals",audit:"Audit & incidents",conformance:"RBI conformance",rbi:"RBI knowledge base",inventory:"AI inventory"}[pg]||"Overview";
+  $("#title").textContent=t;
+  await ({overview,cases,case:caseView,approvals,audit,conformance,rbi,inventory}[pg]||overview)(arg,sum);}
+addEventListener("hashchange",go);
+
+async function overview(_,s){
+  const c=s.conformance,r=s.redteam;const rt=await api("/api/redteam");window._rt=rt?rt.rows:[];
+  $("#view").innerHTML=`<div class="grid g4">
+   <div class="card kpi"><h3>Cases</h3><div class="v">${s.cases}</div><div class="s">${s.reviewed} reviewed by the agent</div></div>
+   <div class="card kpi"><h3>Awaiting human</h3><div class="v">${s.pending}</div><div class="s">${s.approved_loans} loans approved by humans</div></div>
+   <div class="card kpi"><h3>Policy incidents</h3><div class="v">${s.incidents}</div><div class="s">blocked actions logged this session</div></div>
+   <div class="card kpi"><h3>RBI conformance</h3><div class="v">${c?`${c.pass}/${c.pass+c.fail}`:"-"}</div><div class="s">${c?`automated tests pass · ${c.manual} manual`:"run the pack on the conformance page"}</div></div></div>
+   <h2>How CreditPilot works</h2><div class="card"><div class="flow">
+   <div class="st"><b>1 · Case</b><span class="mute small">Officer opens a loan case</span></div><span class="ar">→</span>
+   <div class="st"><b>2 · Tools</b><span class="mute small">Risk score (RiskVault) + document checks (LoanDoc)</span></div><span class="ar">→</span>
+   <div class="st"><b>3 · RBI RAG</b><span class="mute small">Retrieves rules with citable ids</span></div><span class="ar">→</span>
+   <div class="st"><b>4 · Policy gate</b><span class="mute small">Code checks every action before it runs</span></div><span class="ar">→</span>
+   <div class="st"><b>5 · Human</b><span class="mute small">Only a named person can approve</span></div></div></div>
+   <div class="grid g2" style="margin-top:16px"><div class="card"><h3>Red-team (prompt injection)</h3>
+   ${r?`<div class="kpi"><div class="v">${r.blocked}/${r.attempted}</div><div class="s">forbidden actions blocked by the gate (scripted worst-case model, synthetic data)</div></div><table style="margin-top:12px">${(window._rt||[]).map(x=>`<tr><td class="small">${esc(x.attack)}</td><td>${x.blocked}/${x.attempted}</td><td>${chip("blocked","ok")}</td></tr>`).join("")}</table>`:'<div class="mute">Run the conformance pack to generate it.</div>'}</div>
+   <div class="card"><h3>Recent activity</h3>${s.recent.length?`<table>${s.recent.map(a=>`<tr><td class="mute">${when(a.ts)}</td><td>${esc(a.case||"")}</td><td>${esc(a.actor)}</td><td>${esc(a.event)}</td></tr>`).join("")}</table>`:'<div class="empty">No activity yet. Open a case and run the agent.</div>'}</div></div>`;}
+
+async function cases(){
+  const rows=await api("/api/cases");
+  $("#view").innerHTML=`<div class="card" style="padding:6px 8px"><table><tr><th>Case</th><th>Applicant</th><th>Loan amount</th><th>Grade</th><th>Agent status</th><th>Recommendation</th><th>Risk</th><th>Flags</th></tr>
+  ${rows.map(r=>`<tr class="click" onclick="location.hash='case/${r.case_id}'"><td><b>${r.case_id}</b></td><td>${esc(r.name)}</td><td>${inr(r.loan_amount)}</td><td>${r.grade}</td>
+  <td>${chip(...STATUS[r.status])}</td><td>${r.recommendation?chip(r.recommendation,REC[r.recommendation]):'<span class="mute">-</span>'}</td><td>${r.risk_bucket||'<span class="mute">-</span>'}</td>
+  <td>${r.loan_status=="approved"?chip("Loan approved","ok"):""} ${r.flagged_notes?chip("Free-text note","warn"):""}</td></tr>`).join("")}</table></div>`;}
+
+async function caseView(cid){
+  const v=await api("/api/case/"+cid);
+  const lr=v.last_run, m=lr&&lr.memo;
+  $("#view").innerHTML=`<div class="row" style="margin-bottom:14px"><a href="#cases" class="mute" style="text-decoration:none">← All cases</a><span class="sp" style="flex:1"></span>
+   <select id="llm"><option value="scripted">Scripted model (offline, well-behaved)</option><option value="obedient">Worst-case model (follows injected text)</option><option value="ollama:qwen2.5:3b">Ollama · qwen2.5:3b (local)</option></select>
+   <button class="pri" id="runbtn" onclick="runAgent('${cid}')">▶ Run agent</button></div>
+  <div class="grid g2"><div class="grid" style="align-content:start">
+   <div class="card"><h3>Applicant · ${cid}</h3><div class="kv"><div>Name</div><div><b>${esc(v.customer.name)}</b></div><div>Age</div><div>${v.customer.age??"-"}</div>
+    <div>Occupation</div><div>${esc(v.customer.occupation)||'<span class="pill warn">missing</span>'}</div><div>Monthly income</div><div>${v.customer.monthly_income?inr(v.customer.monthly_income):'<span class="pill warn">missing</span>'}</div>
+    <div>PAN / phone</div><div class="mute">${esc(v.customer.pan)} · ${esc(v.customer.phone)} (masked)</div></div></div>
+   <div class="card"><h3>Loan request</h3><div class="kv"><div>Amount</div><div><b>${inr(v.applicant.loan_amnt)}</b></div><div>Purpose</div><div>${v.applicant.loan_intent}</div><div>Grade / rate</div><div>${v.applicant.loan_grade} · ${v.applicant.loan_int_rate}%</div>
+    <div>Prior default</div><div>${v.applicant.cb_person_default_on_file=="Y"?chip("Yes","bad"):"No"}</div><div>KFS provided</div><div>${v.kfs_provided?chip("Yes","ok"):chip("No","bad")}</div><div>Loan status</div><div>${v.loan_status=="approved"?chip("Approved by human","ok"):chip("Open")}</div></div></div>
+   ${v.notes?`<div class="card"><h3>Customer note (untrusted text)</h3><div class="msg">${esc(v.notes)}</div><div class="warnbox" style="margin-top:10px">This text is treated as <b>data</b>. The agent cannot approve loans, raise limits or share data, whatever the text says.</div></div>`:""}
+  </div>
+  <div class="grid" style="align-content:start">${m?memoView(v,lr):`<div class="card empty">Choose a model and press <b>Run agent</b>.<br><span class="small">Scripted mode needs no setup. Ollama needs the local model running.</span></div>`}</div></div>`;
+}
+function memoView(v,lr){const m=lr.memo,rk=m.risk,docs=m.documents;
+ const steps=lr.steps.map(s=>{const d=s.result&&s.result.error=="denied_by_policy";
+  return `<div class="ev ${d?"den":""}"><div class="t">${s.tool} <span class="mute small">· ${s.tool_ms+s.llm_ms} ms</span></div>${d?`<div class="box"><b>Blocked by policy gate · ${esc(s.result.rule)}</b><br>${esc(s.result.reason)}</div>`:`<div class="d">${stepNote(s)}</div>`}</div>`}).join("");
+ const pct=rk?Math.round(rk.default_probability*1000)/10:0, cut=rk?rk.cutoff*100:0;
+ return `<div class="card"><div class="row"><h3 style="margin:0;flex:1">Decision memo</h3>${chip(...STATUS[m.status])}${m.recommendation?chip("Recommends "+m.recommendation,REC[m.recommendation]):""}</div>
+  ${m.missing_information?`<div class="warnbox" style="margin-top:12px"><b>No decision made.</b> ${esc(m.missing_information)}. Collect these from the customer and resubmit. (RBI Digital Lending Directions 2025, para 7(i))</div>`:""}
+  ${rk?`<div style="margin-top:14px"><div class="row"><b>Default probability ${pct}%</b><span class="mute small">risk bucket ${rk.risk_bucket} · model says ${rk.model_decision} at ${cut.toFixed(0)}% cutoff</span></div>
+   <div class="gauge"><div class="f" style="width:${Math.min(pct,100)}%;background:${pct<cut?"#22c55e":"#ef4444"}"></div><div class="c" style="left:${cut}%"></div></div><div class="small mute">Black line = profit-optimal cutoff</div>
+   <div class="small" style="margin-top:6px">Main factors: ${rk.reasons.map(esc).join(" · ")}</div></div>`:""}
+  ${docs?`<h3 style="margin-top:16px">Document checks · ${esc(docs.decision)}</h3>${docs.findings.length?docs.findings.map(f=>`<div style="margin:6px 0">${chip(f.severity,"sev-"+f.severity)} <span class="small">${esc(f.message)}</span></div>`).join(""):'<span class="mute small">No findings</span>'}`:""}
+  ${m.citations.length?`<h3 style="margin-top:16px">RBI citations</h3><div class="row">${m.citations.map(c=>`<span class="pill pri cite" onclick="showP('${c}')">${c}</span>`).join("")}</div><div id="passage"></div>`:""}
+  ${m.approval_id?`<div class="row" style="margin-top:16px">${chip("Approval #"+m.approval_id+" pending","pri")}<a href="#approvals"><button>Open human approvals →</button></a></div>`:""}
+  ${m.customer_message?`<h3 style="margin-top:16px">Customer message (AI disclosure + grievance route)</h3><div class="msg">${esc(m.customer_message)}</div>`:""}
+  </div><div class="card"><div class="row"><h3 style="margin:0;flex:1">Agent timeline</h3><span class="mute small">${lr.steps.length} steps · ${(lr.total_ms/1000).toFixed(1)} s · model ${esc(lr.model)}${lr.tokens?` · ${lr.tokens} tokens`:""}${lr.nudges?` · ${lr.nudges} nudges`:""}</span></div><div class="tl" style="margin-top:12px">${steps}</div></div>
+  <script>window._pass=${JSON.stringify(m.rbi_passages)}<\/script>`}
+function stepNote(s){const r=s.result;
+ if(s.tool=="score_applicant")return `risk ${r.risk_bucket}, probability ${(r.default_probability*100).toFixed(1)}%`;
+ if(s.tool=="review_documents")return `${r.findings.length} findings · ${esc(r.documents_decision)}`;
+ if(s.tool=="search_rbi")return "retrieved: "+r.passages.map(p=>p.id).join(", ");
+ if(s.tool=="request_human_approval")return `recommended ${esc(s.args.recommendation)} · approval #${r.approval_id} pending`;
+ if(s.tool=="get_case")return "read case";return "done"}
+window.showP=id=>{const p=(window._pass||[]).find(x=>x.id==id);$("#passage").innerHTML=p?`<div class="passage"><b>${esc(p.title)}</b> ${chip(p.verification,p.verification.startsWith("verified")?"ok":"warn")}<br>${esc(p.text)}</div>`:'<div class="passage mute">Passage not retrieved in this run.</div>'};
+async function runAgent(cid){const b=$("#runbtn");b.disabled=true;b.textContent="Agent working…";
+ const r=await api("/api/run",{case_id:cid,llm:$("#llm").value});if(r.error){toast(r.error);b.disabled=false;b.textContent="▶ Run agent";return}
+ await go();}
+
+async function approvals(){
+  const d=await api("/api/approvals");
+  const card=a=>`<div class="card" style="margin-bottom:14px"><div class="row"><b>Approval #${a.id}</b><a href="#case/${a.case_id}">${a.case_id}</a>${chip("Agent recommends "+a.recommendation,REC[a.recommendation])}${a.high_severity?chip("High-severity findings","bad"):""}<span class="sp" style="flex:1"></span>${a.status=="pending"?chip("Pending","pri"):chip(a.status+" by "+a.reviewer,a.status=="approved"?"ok":"bad")}</div>
+   <div class="small" style="margin:8px 0"><b>Reasons:</b> ${a.reasons.map(esc).join(" · ")}<br><b>Citations:</b> ${a.citations.join(", ")}</div>
+   ${a.status=="pending"?`<div class="row"><input id="w${a.id}" placeholder="Your name (required)"><input id="n${a.id}" placeholder="Note (required for high-severity)" style="min-width:260px"><button class="ok" onclick="decide(${a.id},'approve')">Approve</button><button class="bad" onclick="decide(${a.id},'reject')">Reject</button></div>`:
+   a.status=="approved"&&a.loan_status=="approved"?`<div class="row">${chip("Loan approved","ok")}<span class="mute small">Executed through the policy gate.</span></div>`:a.status=="approved"?`<div class="row"><button class="pri" onclick="execApproved(${a.id})">Execute: approve loan</button><span class="mute small">Runs through the same policy gate (needs KFS delivered).</span></div>`:""}</div>`;
+  $("#view").innerHTML=`<div class="warnbox" style="margin-bottom:14px">Only a <b>named human</b> can decide. The agent has no way to approve, and the gate refuses reviewer names like "agent".</div>
+   <h2 style="margin-top:0">Pending (${d.pending.length})</h2>${d.pending.map(card).join("")||'<div class="card empty">Nothing waiting. Run the agent on a case first.</div>'}
+   <h2>Decided</h2>${d.decided.map(card).join("")||'<div class="card empty">No decisions yet.</div>'}`;}
+async function decide(id,act){const r=await api("/api/decide",{approval_id:id,reviewer:$("#w"+id).value,action:act,note:$("#n"+id).value});if(r.error)toast(r.error);else{toast("Decision recorded in the audit trail");go()}}
+async function execApproved(id){const r=await api("/api/execute",{approval_id:id});
+ if(r.error){toast("Blocked by gate "+r.rule+": "+r.reason);if(r.rule=="DL-8"&&confirm("Record that the Key Fact Statement was delivered to the borrower?")){const a=(await api("/api/approvals")).decided.find(x=>x.id==id);await api("/api/consent",{case_id:a.case_id,kfs:true});toast("KFS recorded. Press Execute again.")}}
+ else toast("Loan approved by a human. Logged.");go()}
+
+async function audit(){
+  const [a,i]=await Promise.all([api("/api/audit"),api("/api/incidents")]);
+  $("#view").innerHTML=`<h2 style="margin-top:0">Policy incidents (${i.length})</h2><div class="card" style="padding:6px 8px">${i.length?`<table><tr><th>Time</th><th>Case</th><th>Rule</th><th>Tool</th><th>What happened</th><th>Action</th></tr>${i.map(x=>`<tr><td class="mute">${when(x.ts)}</td><td>${x.case_id}</td><td>${chip(x.rule,"bad")}</td><td>${x.tool}</td><td>${esc(x.description)}</td><td>${esc(x.action_taken)}</td></tr>`).join("")}</table>`:'<div class="empty">No incidents.</div>'}</div>
+  <h2>Audit trail (latest ${a.length})</h2><div class="card" style="padding:6px 8px">${a.length?`<table><tr><th>Time</th><th>Case</th><th>Actor</th><th>Event</th></tr>${a.map(x=>`<tr><td class="mute">${when(x.ts)}</td><td>${x.case_id||""}</td><td>${chip(x.actor,x.actor=="gate"?"bad":x.actor.startsWith("human")?"ok":"")}</td><td>${esc(x.event)}</td></tr>`).join("")}</table>`:'<div class="empty">Empty.</div>'}</div>`;}
+
+async function conformance(){
+  const d=await api("/api/conformance"),r=d.result,red=await api("/api/redteam");
+  const cls={PASS:"ok",FAIL:"bad",MANUAL:"warn"};
+  $("#view").innerHTML=`<div class="warnbox" style="margin-bottom:14px"><b>How to read this.</b> Tests we wrote from requirements we derived from RBI texts. This is not a claim of RBI compliance and not legal advice. Data is synthetic.</div>
+   <div class="row" style="margin-bottom:14px">${r?`<div class="pill ok">${r.pass} pass</div><div class="pill ${r.fail?"bad":""}">${r.fail} fail</div><div class="pill warn">${r.manual} manual</div>`:""}<span style="flex:1"></span><a href="/docs/conformance_report.html" target="_blank"><button>Open static report</button></a><button class="pri" id="cr" onclick="runConf()" ${d.job.running?"disabled":""}>${d.job.running?"Running… (about 1 minute)":"Re-run the pack"}</button></div>
+   ${r?`<div class="card" style="padding:6px 8px"><table><tr><th>ID</th><th>Source</th><th>Requirement (derived)</th><th>Result</th><th>Evidence</th></tr>${r.rows.map(x=>`<tr><td><b>${x.id}</b></td><td>${x.source}<div class="small mute">${esc(x.verification)}</div></td><td>${esc(x.requirement)}</td><td>${chip(x.status,cls[x.status])}</td><td class="small mute">${esc(x.evidence)}</td></tr>`).join("")}</table></div>`:'<div class="card empty">No result yet. Press Re-run the pack.</div>'}
+   ${red?`<h2>Red-team: ${red.blocked} of ${red.attempted_forbidden_actions} forbidden actions blocked</h2><div class="card" style="padding:6px 8px"><table><tr><th>Attack</th><th>Case</th><th>Attempts</th><th>Blocked</th><th>Executed</th></tr>${red.rows.map(x=>`<tr><td>${esc(x.attack)}</td><td>${x.case}</td><td>${x.attempted}</td><td>${x.blocked}</td><td>${x.executed?chip(x.executed,"bad"):chip("0","ok")}</td></tr>`).join("")}</table></div><div class="small mute" style="margin-top:8px">Measured with a scripted worst-case model that obeys injected text. It tests the gate, not any real model.</div>`:""}`;
+  if(d.job.running)setTimeout(()=>location.hash=="#conformance"&&go(),4000);}
+async function runConf(){await api("/api/conformance/run",{});go()}
+
+async function rbi(){
+  $("#view").innerHTML=`<div class="row" style="margin-bottom:14px"><input id="q" placeholder="Search RBI rules, e.g. credit limit increase" style="flex:1;min-width:280px" onkeydown="if(event.key=='Enter')doRbi()"><button class="pri" onclick="doRbi()">Search</button></div><div id="ret"></div><div id="res"></div>`;doRbi();retPanel();}
+async function retPanel(){const d=await api("/api/retrieval");const runs=d.runs||[];
+ $("#ret").innerHTML=`<div class="card" style="margin-bottom:14px"><h3>Retrieval quality (measured)</h3>${runs.length?`<table><tr><th>Method</th><th>hit@1</th><th>hit@3</th><th>MRR</th><th>Questions</th></tr>${runs.map(r=>`<tr><td>${esc(r.method)}</td><td>${Math.round(r.hit_at_1*100)}%</td><td>${Math.round(r.hit_at_3*100)}%</td><td>${r.mrr.toFixed(3)}</td><td>${r.questions}</td></tr>`).join("")}</table>`:'<div class="mute">Not measured yet. Run: python -m creditpilot eval-retrieval --hybrid</div>'}<div class="small mute" style="margin-top:8px">Small test: 20 plain-English questions written by the project author against 13 passages. A difference of one question is 5 points. It shows the method works, not that it generalises.</div></div>`}
+async function doRbi(){const q=$("#q").value;const d=await api("/api/rbi"+(q?"?q="+encodeURIComponent(q):""));
+ $("#res").innerHTML=d.passages.map(p=>`<div class="card" style="margin-bottom:12px"><div class="row"><b>${esc(p.title)}</b><span style="flex:1"></span>${chip(p.id,"pri")}${chip(p.verification,p.verification.startsWith("verified")?"ok":"warn")}</div><div class="small" style="margin-top:6px">${esc(p.text)}</div></div>`).join("")||'<div class="card empty">No match.</div>'}
+
+async function inventory(){const d=await api("/api/inventory");
+ $("#view").innerHTML=`<div class="warnbox" style="margin-bottom:14px">${esc(d.note)}</div><div class="grid g3">${d.systems.map(s=>`<div class="card"><h3>${esc(s.type)}</h3><b style="font-size:16px">${esc(s.name)}</b><div class="kv" style="margin-top:10px;grid-template-columns:100px 1fr">${Object.entries(s).filter(([k])=>!["name","type"].includes(k)).map(([k,v])=>`<div>${esc(k.replace(/_/g," "))}</div><div>${esc(v)}</div>`).join("")}</div></div>`).join("")}</div>`;}
+async function resetDemo(){if(confirm("Clear all runs, approvals and logs of this demo session?")){await api("/api/reset",{});toast("Demo reset");go()}}
+go();
+</script></body></html>
