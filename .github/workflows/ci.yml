@@ -12,3 +12,15 @@ jobs:
       - run: PYTHONPATH=src python -m creditpilot report
       - uses: actions/upload-artifact@v4
         with: {name: conformance-report, path: docs/conformance_report.html}
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t creditpilot-ai .
+      - name: Run the container and call the API
+        run: |
+          docker run -d --name cp -p 8000:8000 creditpilot-ai
+          for i in $(seq 1 30); do curl -sf http://localhost:8000/api/summary && break; sleep 2; done
+          curl -sf http://localhost:8000/api/summary | tee summary.json
+          python3 -c "import json; d=json.load(open('summary.json')); print('cases:', d.get('cases'))"
+          docker logs cp
